@@ -1,0 +1,16 @@
+digraph pipeline {
+ graph [rankdir=TB, bgcolor="white", margin=0.03, nodesep=0.24, ranksep=0.30, fontname="Times New Roman", dpi=260];
+ node [shape=box, style="rounded", fontname="Times New Roman", fontsize=14, color=black, penwidth=1.1, margin="0.17,0.11"];
+ edge [fontname="Times New Roman", fontsize=11, color=black, arrowsize=0.65];
+ triggers [label="pull_request / push main\ncron / workflow_dispatch"];
+ quick [label="quick\nnpm ci · lint · tsc"];
+ smoke [label="smoke\nChromium · @smoke"];
+ normal [label="PR / push\nChromium × 4 шарди"];
+ nightly [label="Нічний / ручний прогін\nChromium · Firefox · WebKit\n3 браузери × 4 шарди"];
+ unsharded [label="unsharded\nза ручної опції benchmark", style="rounded,dashed"];
+ artifacts [label="blob + Allure + докази\nусі завершені шарди"];
+ report [label="report · always()\nОб’єднання HTML і Allure"];
+ triggers -> quick; quick -> smoke [label="успіх"]; smoke -> normal [label="успіх"]; smoke -> nightly [label="успіх"]; smoke -> unsharded [style=dashed];
+ {rank=same;normal;nightly;unsharded;}
+ normal -> artifacts; nightly -> artifacts; artifacts -> report [label="навіть за падіння"];
+}

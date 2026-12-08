@@ -113,6 +113,7 @@ jobs:
     env:
       HOME: /root
       PW_BROWSER: chromium
+      REPORT_MODE: blob
     steps:
       - uses: actions/checkout@v4
       - run: npm ci
@@ -132,7 +133,7 @@ jobs:
         with:
           name: unsharded-report
           path: |
-            playwright-report/
+            blob-report/
             test-results/
             allure-results/
             measurements/
