@@ -1,0 +1,201 @@
+name: Tests
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '17 0 * * *'
+  workflow_dispatch:
+    inputs:
+      diagnostic:
+        description: 'Навмисно очікувати 7 товарів замість 6'
+        type: boolean
+        default: false
+      benchmark:
+        description: 'Додатковий повний Chromium-прогін без шардів'
+        type: boolean
+        default: false
+permissions:
+  contents: read
+  actions: read
+env:
+  CI: 'true'
+  TZ: Europe/Kyiv
+jobs:
+  quick:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 20, cache: npm}
+      - run: npm ci
+      - run: npm run lint
+      - run: npx tsc --noEmit
+  smoke:
+    needs: quick
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    container: mcr.microsoft.com/playwright:v1.56.0-noble
+    env:
+      HOME: /root
+      PW_BROWSER: chromium
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm ci
+      - run: npx playwright test --grep @smoke
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: smoke-report
+          path: |
+            playwright-report/
+            test-results/
+            allure-results/
+          retention-days: 7
+  regression:
+    needs: smoke
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    container: mcr.microsoft.com/playwright:v1.56.0-noble
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: ${{ fromJSON((github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && '["chromium","firefox","webkit"]' || '["chromium"]') }}
+        shard: [1, 2, 3, 4]
+    env:
+      HOME: /root
+      PW_BROWSER: ${{ matrix.browser }}
+      LAB9_SHARD: ${{ matrix.shard }}/4
+      LAB9_BREAK: ${{ (github.event_name == 'workflow_dispatch' && inputs.diagnostic && matrix.browser == 'chromium') && '1' || '0' }}
+      REPORT_MODE: blob
+      PLAYWRIGHT_BLOB_OUTPUT_NAME: report-${{ matrix.browser }}-${{ matrix.shard }}.zip
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm ci
+      - name: Run full shard and record time
+        shell: bash
+        run: |
+          mkdir -p measurements
+          start=$(date +%s)
+          status=0
+          npx playwright test --shard=${{ matrix.shard }}/4 || status=$?
+          elapsed=$(($(date +%s)-start))
+          printf '%s,%s,%s,%s\n' "$PW_BROWSER" "$LAB9_SHARD" "$elapsed" "$status" > measurements/${{ matrix.browser }}-${{ matrix.shard }}.csv
+          echo "Browser=$PW_BROWSER shard=$LAB9_SHARD time=${elapsed}s exit=$status" >> "$GITHUB_STEP_SUMMARY"
+          exit "$status"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: blob-${{ matrix.browser }}-${{ matrix.shard }}
+          path: blob-report/*.zip
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: allure-raw-${{ matrix.browser }}-${{ matrix.shard }}
+          path: allure-results/
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: evidence-${{ matrix.browser }}-${{ matrix.shard }}
+          path: |
+            test-results/
+            measurements/
+          retention-days: 7
+  unsharded:
+    needs: smoke
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.benchmark }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    container: mcr.microsoft.com/playwright:v1.56.0-noble
+    env:
+      HOME: /root
+      PW_BROWSER: chromium
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm ci
+      - name: Measure full Chromium suite
+        shell: bash
+        run: |
+          mkdir -p measurements
+          start=$(date +%s)
+          status=0
+          npx playwright test || status=$?
+          elapsed=$(($(date +%s)-start))
+          printf 'chromium,unsharded,%s,%s\n' "$elapsed" "$status" > measurements/unsharded.csv
+          echo "Unsharded Chromium: ${elapsed}s, exit=$status" >> "$GITHUB_STEP_SUMMARY"
+          exit "$status"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: unsharded-report
+          path: |
+            playwright-report/
+            test-results/
+            allure-results/
+            measurements/
+          retention-days: 7
+  report:
+    needs: regression
+    if: ${{ always() && !cancelled() && (needs.regression.result == 'success' || needs.regression.result == 'failure') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 20, cache: npm}
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: '17'}
+      - run: npm ci
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: blob-*
+          path: all-blob-reports
+          merge-multiple: true
+      - name: Merge HTML reports
+        run: npx playwright merge-reports --reporter=html ./all-blob-reports
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: full-report
+          path: playwright-report/
+          retention-days: 7
+      - uses: actions/download-artifact@v4
+        if: always()
+        with:
+          pattern: allure-raw-*
+          path: allure-results
+          merge-multiple: true
+      - name: Restore previous Allure history (if available)
+        if: ${{ always() && github.event_name != 'pull_request' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          mkdir -p allure-results/history
+          runs=$(gh run list --workflow tests.yml --branch "$GITHUB_REF_NAME" --status completed --limit 10 --json databaseId --jq '.[].databaseId') || runs=''
+          for id in $runs; do
+            if gh run download "$id" --name allure-history --dir allure-results/history; then break; fi
+          done
+      - name: Record Allure executor
+        if: always()
+        run: |
+          mkdir -p allure-results
+          node -e 'const fs=require("fs");fs.writeFileSync("allure-results/executor.json", JSON.stringify({name:"GitHub Actions",type:"github",buildOrder:Number(process.env.GITHUB_RUN_NUMBER),buildName:"Run "+process.env.GITHUB_RUN_NUMBER,buildUrl:process.env.GITHUB_SERVER_URL+"/"+process.env.GITHUB_REPOSITORY+"/actions/runs/"+process.env.GITHUB_RUN_ID}))'
+      - name: Generate Allure report
+        if: always()
+        run: npm run allure:generate
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: allure-report
+          path: allure-report/
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: allure-history
+          path: allure-report/history/
+          retention-days: 30
