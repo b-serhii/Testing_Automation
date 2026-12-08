@@ -1,0 +1,3 @@
+import {test,expect} from '../fixtures';
+test('hilo — за спаданням ціни',async ({inventoryPage:p})=>{await p.sortBy('hilo');await expect(p.pricesText.first()).toHaveText('$49.99');await expect(p.pricesText.last()).toHaveText('$7.99');const a=await p.prices();expect(a).toEqual([...a].sort((x,y)=>y-x));});
+test('za — за назвами від Z до A',async ({inventoryPage:p})=>{await p.sortBy('za');await expect(p.names.first()).toHaveText('Test.allTheThings() T-Shirt (Red)');await expect(p.names.last()).toHaveText('Sauce Labs Backpack');const a=await p.productNames();expect(a).toEqual([...a].sort((x,y)=>y.localeCompare(x,'en')));});

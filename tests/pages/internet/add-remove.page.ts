@@ -1,0 +1,2 @@
+import {type Page} from '@playwright/test';
+export class AddRemovePage {constructor(private p:Page){} get deleteButtons(){return this.p.getByRole('button',{name:'Delete'});} async open(){await this.p.goto('/add_remove_elements/');} async addElement(){await this.p.getByRole('button',{name:'Add Element'}).click();} async removeFirst(){await this.deleteButtons.first().click();} async removeLast(){await this.deleteButtons.last().click();}}

@@ -1,0 +1,28 @@
+{
+  "name": "qa-automation-lab9",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "playwright test",
+    "test:smoke": "playwright test --grep @smoke",
+    "test:regression": "playwright test --grep-invert @smoke",
+    "test:variant": "playwright test tests/swag/product-details.spec.ts",
+    "test:list": "playwright test --list",
+    "lint": "node scripts/lint.mjs",
+    "typecheck": "tsc --noEmit",
+    "report": "playwright show-report --port 9329",
+    "allure:generate": "allure generate allure-results --clean -o allure-report",
+    "allure:open": "allure open allure-report",
+    "benchmark": "node scripts/benchmark.mjs",
+    "test:diagnostic": "LAB9_BREAK=1 playwright test --grep \"рівно шість товарів\""
+  },
+  "devDependencies": {
+    "@playwright/test": "1.56.0",
+    "@faker-js/faker": "9.9.0",
+    "@types/node": "22.15.3",
+    "typescript": "5.8.3",
+    "allure-playwright": "3.4.1",
+    "allure-commandline": "2.34.1"
+  }
+}
