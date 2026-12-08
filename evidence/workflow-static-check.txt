@@ -1,0 +1,5 @@
+YAML parse: OK
+Jobs: quick, smoke, regression, unsharded, report
+Dependencies: quick -> smoke -> regression -> report
+Matrix: 4 shards; 3 browsers on schedule and dispatch; 1 on push/PR
+No live GitHub Actions run was performed.

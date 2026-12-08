@@ -1,0 +1,5 @@
+Node.js 22.16.0; npm 10.9.2. Docker executable absent.
+npm view @playwright/test@1.56.0: EAI_AGAIN registry.npmjs.org.
+No actual browser, container, GitHub or Allure run.
+Static lint used globally available TypeScript, not an installed project dependency.
+Lock file composed from package metadata; integrity hashes not invented.

@@ -1,0 +1,5 @@
+
+> qa-automation-lab9@1.0.0 lint
+> node scripts/lint.mjs
+
+OK: 33 TS files; architecture, forbidden patterns, dependency versions
