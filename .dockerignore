@@ -1,0 +1,12 @@
+node_modules
+playwright-report
+test-results
+blob-report
+allure-results
+allure-report
+.auth
+.git
+.env
+measurements
+all-blob-reports
+.DS_Store
