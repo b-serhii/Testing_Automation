@@ -1,0 +1,33 @@
+{
+  "name": "qa-automation-lab10",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "npm run test:unit && npm run test:playwright",
+    "test:unit": "vitest run tests/unit",
+    "test:playwright": "playwright test --grep-invert @visual",
+    "test:variant": "playwright test tests/ui/product-details.spec.ts",
+    "test:names": "playwright test tests/ui/tricky-names.spec.ts",
+    "test:parallel": "playwright test --grep-invert @visual --repeat-each=5 --workers=4",
+    "test:oracle": "node scripts/experiments.mjs --vitest",
+    "test:offline": "node --experimental-strip-types scripts/experiments.mjs",
+    "test:visual": "playwright test tests/ui/visual.spec.ts --workers=1 --update-snapshots=none",
+    "visual:baseline": "playwright test tests/ui/visual.spec.ts --workers=1 --update-snapshots",
+    "visual:problem": "VISUAL_USER=problem_user playwright test tests/ui/visual.spec.ts --grep \"\u043a\u0430\u0442\u0430\u043b\u043e\u0433\" --workers=1 --update-snapshots=none",
+    "agents:init": "playwright init-agents --loop=vscode",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "report": "playwright show-report --port 9330",
+    "test:parallel:all": "playwright test --repeat-each=5 --workers=4 --update-snapshots=none"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.57.0",
+    "vitest": "3.2.4",
+    "typescript": "5.8.3",
+    "@types/node": "22.15.3",
+    "@faker-js/faker": "9.9.0",
+    "eslint": "9.39.1",
+    "typescript-eslint": "8.48.0"
+  }
+}

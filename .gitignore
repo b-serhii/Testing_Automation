@@ -1,0 +1,8 @@
+node_modules/
+.auth/
+playwright-report/
+blob-report/
+test-results/
+results/
+.env
+.DS_Store
