@@ -1,0 +1,86 @@
+ЛАБОРАТОРНА №10 — ШІ В АВТОМАТИЗАЦІЇ ТА ЗАХИСТ ПРОЄКТУ
+Підготовлений проєкт: qa-automation-lab10
+
+1. РОЗПАКУВАТИ Й ВІДКРИТИ TERMINAL
+cd ~/Downloads/qa-automation-lab10
+Якщо папка лежить в іншому місці, введи cd і пробіл, перетягни папку у Terminal.
+node -v
+npm -v
+Рекомендовано Node.js 22. Далі:
+npm install
+npx playwright install chromium
+npm run typecheck
+npm run lint
+Якщо є помилки, зберегти повний текст, не змінювати очікування задля зеленого статусу.
+
+2. ЕКСПЕРИМЕНТ З ОРАКУЛОМ І МУТАЦІЇ
+У experiments/answers/A.md, B.md, C.md — підготовлені запити й відповіді, створені в одній розмові. Для вимоги методички відкрий три незалежні чати, передай лише відповідний запит і код без коментаря про дефект. Для В спочатку перевір таблицю й лише потім запитай код. Збережи справжні відповіді. У разі відмінностей адаптуй відповідні JSON та тести й зафіксуй фактичні результати. Наявний автоматичний експеримент відтворює саме три збережені набори.
+npm run test:oracle
+Команда по черзі вносить мутації, запускає Vitest, повертає код. У results/ — журнали кожного запуску. Зроби скриншот командного виводу; для перевірки окремих результатів: cat results/summary-vitest.json
+npm run test:unit
+Додатковий уже виконаний режим без npm-пакетів (Node.js 22): npm run test:offline
+Не плутати нативні результати з Vitest. Якщо змінилися незалежні відповіді, треба повторити експеримент саме з новими тестами, а не копіювати старі числа.
+
+3. SWAG LABS
+npm run test:variant
+npm run test:names
+npm run test:playwright
+npm run test:parallel
+npm run report
+Варіант: 2 тести деталей + setup. Прізвища: 15 + setup. Звичайний набір — 36 UI/API сценаріїв без visual плюс setup. Фактичний результат визначає реальний прогін. Зроби знімки прізвищ (разом із підсумком) і повторного прогону, а також HTML-звіту. Якщо порт 9330 зайнятий: npx playwright show-report --port 9331
+Після звіту Ctrl+C.
+
+4. АГЕНТИ (ПОТРІБЕН VS CODE З АГЕНТНИМ ЦИКЛОМ)
+npm run agents:init
+Детальні запити є у agents/README.md. Відкрити tests/ui/seed.spec.ts; попросити planner дослідити кошик та записати specs/cart-agent.md. Зберегти план, підрахувати три категорії. Передати план generator, зберегти первинний код і аудит.
+npx playwright test -c agents.config.ts locator.spec.ts
+Це навмисно зламаний локатор. Викликати healer у VS Code за інструкцією, зберегти diff і повторний результат.
+npx playwright test -c agents.config.ts behavior.spec.ts
+Це навмисно неправильна бізнес-вимога. Викликати healer; не приймати підгонку expected. Зберегти рішення (зміни, fixme або пояснення) та скриншот.
+Усі три агенти не були доступні при підготовці; чернетка плану не замінює їхній фактичний результат.
+
+5. DOCKER І ВІЗУАЛЬНЕ ТЕСТУВАННЯ
+Запусти Docker Desktop, потім:
+mkdir -p tests/snapshots playwright-report test-results
+docker build -t qa-lab10:1.57 .
+
+Еталон (після перевірки зображень):
+docker run --rm --ipc=host -v "$PWD/tests/snapshots:/app/tests/snapshots" -v "$PWD/playwright-report:/app/playwright-report" -v "$PWD/test-results:/app/test-results" qa-lab10:1.57 npm run visual:baseline
+
+Повтор у контейнері:
+docker run --rm --ipc=host -v "$PWD/tests/snapshots:/app/tests/snapshots" -v "$PWD/playwright-report:/app/playwright-report" -v "$PWD/test-results:/app/test-results" qa-lab10:1.57 npm run test:visual
+Зберегти HTML/скриншот. Перед наступним запуском можна скопіювати playwright-report в іншу папку.
+
+Локальний прогін із тим самим еталоном:
+npm run test:visual
+Зберегти результат та відсоток різниці з повідомлення Playwright, якщо тест не пройшов. НЕ оновлювати еталон.
+
+Демонстрація problem_user із тим самим еталоном:
+docker run --rm --ipc=host -v "$PWD/tests/snapshots:/app/tests/snapshots" -v "$PWD/playwright-report:/app/playwright-report" -v "$PWD/test-results:/app/test-results" qa-lab10:1.57 npm run visual:problem
+npm run report
+Очікується виявлення розбіжності; зафіксувати реальний результат та diff, не оновлювати еталон.
+
+6. ПОВНИЙ ПОВТОРНИЙ ПРОГІН У КОНТЕЙНЕРІ
+Після схвалення еталонів:
+docker run --rm --ipc=host -v "$PWD/tests/snapshots:/app/tests/snapshots" -v "$PWD/playwright-report:/app/playwright-report" -v "$PWD/test-results:/app/test-results" qa-lab10:1.57 npm run test:parallel:all
+Це 4 workers, 5 повторів UI/API, включно з visual. Окремо npm run test:unit.
+
+7. GIT І CI/CD
+Перевір git status, git remote -v. Збережи package-lock.json після npm install; можеш після цього перевести Docker/CI на npm ci. Затверджені еталони мають потрапити в Git; не додавай .auth або секрети.
+git add package-lock.json tests/snapshots
+ git commit -m "test: approve container visual baselines and lock dependencies"
+Якщо немає origin:
+git remote add origin https://github.com/b-serhii/Testing_Automation.git
+ git push -u origin lab10-variant1
+Без force push. У GitHub Actions перевір unit, shards, merge і visual jobs. Збережи скриншот реального workflow, завантаж combined-html-report та trace одного падіння. Окрема Git-історія створена для цього пакета, не є оригінальною історією ЛР9.
+
+8. ЩО НАДІСЛАТИ ДЛЯ ОСТАТОЧНОГО WORD-ЗВІТУ
+- фактичні окремі відповіді A/B/C та журнали Vitest;
+- результат 15 прізвищ;
+- план planner, первинний код generator, diff/результат healer для двох сценаріїв;
+- повторний контейнерний та локальний visual, відсоток різниці, problem_user diff;
+- результат 4 workers × 5 повторів, HTML-звіт;
+- скриншот GitHub Actions та посилання на гілку;
+- номер групи, ПІБ викладача для титульної сторінки.
+
+ВЖЕ Є ФАКТИЧНІ ДОКАЗИ: Node.js експерименти A/B/C (8/8, 7/8, 10/11 на дефекті), 5/5 мутацій discount, 2/3 → 3/3 мутацій quote, 20 unit + 6 локальних HTTP API, 130/130 при 5 повторах і 4 паралельних процесах, 15/15 локальна HTML-модель, 3,837% RGB-розбіжності після локальної зміни зображення. Це НЕ зовнішній запуск Playwright/Vitest/Docker/агентів.

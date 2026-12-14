@@ -1,0 +1,69 @@
+$ CASES=quote-final node --experimental-strip-types scripts/native-check.mjs
+TAP version 13
+# Subtest: empty
+ok 1 - empty
+  ---
+  duration_ms: 1.485252
+  type: 'test'
+  ...
+# Subtest: one
+ok 2 - one
+  ---
+  duration_ms: 0.128113
+  type: 'test'
+  ...
+# Subtest: multiple quantity
+ok 3 - multiple quantity
+  ---
+  duration_ms: 0.077747
+  type: 'test'
+  ...
+# Subtest: round down
+ok 4 - round down
+  ---
+  duration_ms: 0.134423
+  type: 'test'
+  ...
+# Subtest: negative price
+ok 5 - negative price
+  ---
+  duration_ms: 0.308846
+  type: 'test'
+  ...
+# Subtest: zero quantity
+ok 6 - zero quantity
+  ---
+  duration_ms: 0.075364
+  type: 'test'
+  ...
+# Subtest: round up
+ok 7 - round up
+  ---
+  duration_ms: 0.15865
+  type: 'test'
+  ...
+# Subtest: fractional quantity
+ok 8 - fractional quantity
+  ---
+  duration_ms: 0.069735
+  type: 'test'
+  ...
+# Subtest: total limit
+ok 9 - total limit
+  ---
+  duration_ms: 0.23862
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 12.794985
+(node:2880) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT CODE: 0

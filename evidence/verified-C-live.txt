@@ -1,0 +1,81 @@
+$ CASES=C node --experimental-strip-types scripts/native-check.mjs
+TAP version 13
+# Subtest: basic base
+ok 1 - basic base
+  ---
+  duration_ms: 1.644533
+  type: 'test'
+  ...
+# Subtest: silver base
+ok 2 - silver base
+  ---
+  duration_ms: 0.110637
+  type: 'test'
+  ...
+# Subtest: gold base
+ok 3 - gold base
+  ---
+  duration_ms: 0.066661
+  type: 'test'
+  ...
+# Subtest: 1999
+ok 4 - 1999
+  ---
+  duration_ms: 0.05988
+  type: 'test'
+  ...
+# Subtest: 2000
+ok 5 - 2000
+  ---
+  duration_ms: 0.176256
+  type: 'test'
+  ...
+# Subtest: 2001
+ok 6 - 2001
+  ---
+  duration_ms: 0.054132
+  type: 'test'
+  ...
+# Subtest: sum 0.24
+ok 7 - sum 0.24
+  ---
+  duration_ms: 0.189526
+  type: 'test'
+  ...
+# Subtest: sum 0.25
+ok 8 - sum 0.25
+  ---
+  duration_ms: 0.057647
+  type: 'test'
+  ...
+# Subtest: sum 0.30
+ok 9 - sum 0.30
+  ---
+  duration_ms: 0.427846
+  type: 'test'
+  ...
+# Subtest: promo only
+ok 10 - promo only
+  ---
+  duration_ms: 0.399724
+  type: 'test'
+  ...
+# Subtest: negative promo
+ok 11 - negative promo
+  ---
+  duration_ms: 0.527376
+  type: 'test'
+  ...
+1..11
+# tests 11
+# suites 0
+# pass 11
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 17.043528
+(node:2866) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT CODE: 0

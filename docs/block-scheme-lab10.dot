@@ -1,0 +1,18 @@
+digraph Flow {
+  graph [rankdir=TB, bgcolor="white", pad=0.20, nodesep=0.22, ranksep=0.33, splines=polyline, fontname="DejaVu Sans"];
+  node [shape=box, style="rounded", color="black", penwidth=2.2, fontcolor="black", fillcolor="white", fontname="DejaVu Sans", fontsize=20, margin="0.23,0.12"];
+  edge [color="black", penwidth=2.1, arrowsize=0.80, fontname="DejaVu Sans", fontsize=17];
+  req [label="1. Вимоги та незалежний оракул\n(правила знижки, межі, контракт API)"];
+  prompts [label="2. Запити А / Б / В\n(таблиця кейсів перед кодом)"];
+  audit [label="3. Аудит ШІ-тестів і ручні мутації\n(межі, негативні сценарії, false positives)"];
+  gate [shape=diamond, style="solid", fontsize=18, label="Тест пройшов\nперевірку?"];
+  revise [shape=box, label="Відхилити або доповнити\nочікування / тест", fontsize=17];
+  levels [label="4. Прийняті перевірки\nUnit → HTTP API → UI + Visual"];
+  ci [label="5. Docker + CI/CD + артефакти\n(потребує запуску в GitHub / Mac)"];
+  report [label="6. Протокол результатів і захист\n(докази + обмеження)"];
+  req -> prompts -> audit -> gate;
+  gate -> revise [label="Ні"];
+
+  gate -> levels [label="Так"];
+  levels -> ci -> report;
+}

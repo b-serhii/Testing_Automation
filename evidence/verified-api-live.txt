@@ -1,0 +1,51 @@
+$ CASES=api node --experimental-strip-types scripts/native-check.mjs
+TAP version 13
+# Subtest: valid quote
+ok 1 - valid quote
+  ---
+  duration_ms: 27.104616
+  type: 'test'
+  ...
+# Subtest: empty quote
+ok 2 - empty quote
+  ---
+  duration_ms: 8.675515
+  type: 'test'
+  ...
+# Subtest: invalid quantity
+ok 3 - invalid quantity
+  ---
+  duration_ms: 5.882109
+  type: 'test'
+  ...
+# Subtest: missing lines
+ok 4 - missing lines
+  ---
+  duration_ms: 4.596078
+  type: 'test'
+  ...
+# Subtest: malformed JSON
+ok 5 - malformed JSON
+  ---
+  duration_ms: 3.974439
+  type: 'test'
+  ...
+# Subtest: wrong route
+ok 6 - wrong route
+  ---
+  duration_ms: 2.817824
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 114.289153
+(node:2892) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT CODE: 0
