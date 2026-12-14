@@ -1,0 +1,47 @@
+TAP version 13
+# Subtest: valid quote
+ok 1 - valid quote
+  ---
+  duration_ms: 26.152801
+  type: 'test'
+  ...
+# Subtest: empty quote
+ok 2 - empty quote
+  ---
+  duration_ms: 7.489938
+  type: 'test'
+  ...
+# Subtest: invalid quantity
+ok 3 - invalid quantity
+  ---
+  duration_ms: 5.363226
+  type: 'test'
+  ...
+# Subtest: missing lines
+ok 4 - missing lines
+  ---
+  duration_ms: 4.231338
+  type: 'test'
+  ...
+# Subtest: malformed JSON
+ok 5 - malformed JSON
+  ---
+  duration_ms: 4.958796
+  type: 'test'
+  ...
+# Subtest: wrong route
+ok 6 - wrong route
+  ---
+  duration_ms: 4.267132
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 214.514895
+

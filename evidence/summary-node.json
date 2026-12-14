@@ -1,0 +1,102 @@
+[
+  {
+    "label": "oracle-A",
+    "mode": "A",
+    "exit": 0
+  },
+  {
+    "label": "oracle-B",
+    "mode": "B",
+    "exit": 1
+  },
+  {
+    "label": "oracle-C",
+    "mode": "C",
+    "exit": 1
+  },
+  {
+    "label": "discount-correct",
+    "mode": "C",
+    "exit": 0
+  },
+  {
+    "label": "discount-m1",
+    "mode": "C",
+    "exit": 1
+  },
+  {
+    "label": "discount-m2",
+    "mode": "C",
+    "exit": 1
+  },
+  {
+    "label": "discount-m3",
+    "mode": "C",
+    "exit": 1
+  },
+  {
+    "label": "discount-m4",
+    "mode": "C",
+    "exit": 1
+  },
+  {
+    "label": "discount-m5",
+    "mode": "C",
+    "exit": 1
+  },
+  {
+    "label": "discount-restored",
+    "mode": "C",
+    "exit": 0
+  },
+  {
+    "label": "quote-initial-correct",
+    "mode": "quote-initial",
+    "exit": 0
+  },
+  {
+    "label": "quote-before-m1",
+    "mode": "quote-initial",
+    "exit": 1
+  },
+  {
+    "label": "quote-before-m2",
+    "mode": "quote-initial",
+    "exit": 1
+  },
+  {
+    "label": "quote-before-m3",
+    "mode": "quote-initial",
+    "exit": 0
+  },
+  {
+    "label": "quote-final-correct",
+    "mode": "quote-final",
+    "exit": 0
+  },
+  {
+    "label": "quote-after-m1",
+    "mode": "quote-final",
+    "exit": 1
+  },
+  {
+    "label": "quote-after-m2",
+    "mode": "quote-final",
+    "exit": 1
+  },
+  {
+    "label": "quote-after-m3",
+    "mode": "quote-final",
+    "exit": 1
+  },
+  {
+    "label": "quote-restored",
+    "mode": "quote-final",
+    "exit": 0
+  },
+  {
+    "label": "api-http",
+    "mode": "api",
+    "exit": 0
+  }
+]

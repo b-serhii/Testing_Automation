@@ -1,0 +1,77 @@
+[
+  {
+    "reason": "ASCII апостроф",
+    "result": "Checkout: Overview",
+    "passed": true
+  },
+  {
+    "reason": "типографічний апостроф",
+    "result": "Checkout: Overview",
+    "passed": true
+  },
+  {
+    "reason": "модифікатор апострофа",
+    "result": "Checkout: Overview",
+    "passed": true
+  },
+  {
+    "reason": "звичайний дефіс",
+    "result": "Checkout: Overview",
+    "passed": true
+  },
+  {
+    "reason": "нерозривний дефіс",
+    "result": "Checkout: Overview",
+    "passed": true
+  },
+  {
+    "reason": "внутрішні пробіли",
+    "result": "Checkout: Overview",
+    "passed": true
+  },
+  {
+    "reason": "початкові пробіли",
+    "result": "Checkout: Overview",
+    "passed": true
+  },
+  {
+    "reason": "кінцеві пробіли",
+    "result": "Checkout: Overview",
+    "passed": true
+  },
+  {
+    "reason": "тільки пробіли",
+    "result": "Checkout: Overview",
+    "passed": true
+  },
+  {
+    "reason": "256 символів",
+    "result": "Checkout: Overview",
+    "passed": true
+  },
+  {
+    "reason": "цифра",
+    "result": "Checkout: Overview",
+    "passed": true
+  },
+  {
+    "reason": "емодзі",
+    "result": "Checkout: Overview",
+    "passed": true
+  },
+  {
+    "reason": "порожнє значення",
+    "result": "Last Name is required",
+    "passed": true
+  },
+  {
+    "reason": "лише цифри",
+    "result": "Checkout: Overview",
+    "passed": true
+  },
+  {
+    "reason": "ієрогліфи",
+    "result": "Checkout: Overview",
+    "passed": true
+  }
+]

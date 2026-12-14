@@ -1,0 +1,17 @@
+{
+  "repeat": {
+    "different_pixels": 0,
+    "total_pixels": 585000,
+    "ratio": 0.0
+  },
+  "masked": {
+    "different_pixels": 0,
+    "total_pixels": 585000,
+    "ratio": 0.0
+  },
+  "image_mutation": {
+    "different_pixels": 22447,
+    "total_pixels": 585000,
+    "ratio": 0.03837094017094017
+  }
+}

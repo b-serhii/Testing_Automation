@@ -1,0 +1,164 @@
+TAP version 13
+# Subtest: empty
+ok 1 - empty
+  ---
+  duration_ms: 1.125439
+  type: 'test'
+  ...
+# Subtest: one
+not ok 2 - one
+  ---
+  duration_ms: 1.15923
+  type: 'test'
+  location: '/mnt/data/lab10_work/qa-automation-lab10/scripts/native-check.mjs:15:59'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+      {
+        subtotalCents: 1000,
+    +   taxCents: 90,
+    +   totalCents: 1090
+    -   taxCents: 80,
+    -   totalCents: 1080
+      }
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    subtotalCents: 1000
+    taxCents: 80
+    totalCents: 1080
+  actual:
+    subtotalCents: 1000
+    taxCents: 90
+    totalCents: 1090
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///mnt/data/lab10_work/qa-automation-lab10/scripts/native-check.mjs:19:15)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: multiple quantity
+not ok 3 - multiple quantity
+  ---
+  duration_ms: 0.392843
+  type: 'test'
+  location: '/mnt/data/lab10_work/qa-automation-lab10/scripts/native-check.mjs:15:59'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+      {
+        subtotalCents: 575,
+    +   taxCents: 52,
+    +   totalCents: 627
+    -   taxCents: 46,
+    -   totalCents: 621
+      }
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    subtotalCents: 575
+    taxCents: 46
+    totalCents: 621
+  actual:
+    subtotalCents: 575
+    taxCents: 52
+    totalCents: 627
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///mnt/data/lab10_work/qa-automation-lab10/scripts/native-check.mjs:19:15)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: round down
+not ok 4 - round down
+  ---
+  duration_ms: 0.177618
+  type: 'test'
+  location: '/mnt/data/lab10_work/qa-automation-lab10/scripts/native-check.mjs:15:59'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+      {
+        subtotalCents: 6,
+    +   taxCents: 1,
+    +   totalCents: 7
+    -   taxCents: 0,
+    -   totalCents: 6
+      }
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    subtotalCents: 6
+    taxCents: 0
+    totalCents: 6
+  actual:
+    subtotalCents: 6
+    taxCents: 1
+    totalCents: 7
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///mnt/data/lab10_work/qa-automation-lab10/scripts/native-check.mjs:19:15)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: negative price
+ok 5 - negative price
+  ---
+  duration_ms: 0.313032
+  type: 'test'
+  ...
+# Subtest: zero quantity
+ok 6 - zero quantity
+  ---
+  duration_ms: 0.089555
+  type: 'test'
+  ...
+# Subtest: round up
+ok 7 - round up
+  ---
+  duration_ms: 0.149986
+  type: 'test'
+  ...
+# Subtest: fractional quantity
+ok 8 - fractional quantity
+  ---
+  duration_ms: 0.112009
+  type: 'test'
+  ...
+# Subtest: total limit
+ok 9 - total limit
+  ---
+  duration_ms: 0.205791
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 6
+# fail 3
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 140.797513
+

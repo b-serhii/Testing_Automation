@@ -1,0 +1,47 @@
+TAP version 13
+# Subtest: empty
+ok 1 - empty
+  ---
+  duration_ms: 1.690792
+  type: 'test'
+  ...
+# Subtest: one
+ok 2 - one
+  ---
+  duration_ms: 0.190017
+  type: 'test'
+  ...
+# Subtest: multiple quantity
+ok 3 - multiple quantity
+  ---
+  duration_ms: 0.085609
+  type: 'test'
+  ...
+# Subtest: round down
+ok 4 - round down
+  ---
+  duration_ms: 0.074492
+  type: 'test'
+  ...
+# Subtest: negative price
+ok 5 - negative price
+  ---
+  duration_ms: 0.354465
+  type: 'test'
+  ...
+# Subtest: zero quantity
+ok 6 - zero quantity
+  ---
+  duration_ms: 0.076826
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 160.409323
+

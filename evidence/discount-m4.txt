@@ -1,0 +1,92 @@
+TAP version 13
+# Subtest: basic base
+ok 1 - basic base
+  ---
+  duration_ms: 0.957616
+  type: 'test'
+  ...
+# Subtest: silver base
+ok 2 - silver base
+  ---
+  duration_ms: 0.098909
+  type: 'test'
+  ...
+# Subtest: gold base
+ok 3 - gold base
+  ---
+  duration_ms: 0.089265
+  type: 'test'
+  ...
+# Subtest: 1999
+ok 4 - 1999
+  ---
+  duration_ms: 0.088964
+  type: 'test'
+  ...
+# Subtest: 2000
+ok 5 - 2000
+  ---
+  duration_ms: 0.31814
+  type: 'test'
+  ...
+# Subtest: 2001
+ok 6 - 2001
+  ---
+  duration_ms: 0.087472
+  type: 'test'
+  ...
+# Subtest: sum 0.24
+ok 7 - sum 0.24
+  ---
+  duration_ms: 0.161154
+  type: 'test'
+  ...
+# Subtest: sum 0.25
+ok 8 - sum 0.25
+  ---
+  duration_ms: 0.064146
+  type: 'test'
+  ...
+# Subtest: sum 0.30
+ok 9 - sum 0.30
+  ---
+  duration_ms: 0.42397
+  type: 'test'
+  ...
+# Subtest: promo only
+ok 10 - promo only
+  ---
+  duration_ms: 0.421266
+  type: 'test'
+  ...
+# Subtest: negative promo
+not ok 11 - negative promo
+  ---
+  duration_ms: 0.722971
+  type: 'test'
+  location: '/mnt/data/lab10_work/qa-automation-lab10/scripts/native-check.mjs:15:59'
+  failureType: 'testCodeFailure'
+  error: 'Missing expected exception.'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  operator: 'throws'
+  stack: |-
+    TestContext.<anonymous> (file:///mnt/data/lab10_work/qa-automation-lab10/scripts/native-check.mjs:17:43)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..11
+# tests 11
+# suites 0
+# pass 10
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 162.711078
+

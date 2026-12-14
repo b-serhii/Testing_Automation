@@ -1,0 +1,77 @@
+TAP version 13
+# Subtest: basic base
+ok 1 - basic base
+  ---
+  duration_ms: 0.979359
+  type: 'test'
+  ...
+# Subtest: silver base
+ok 2 - silver base
+  ---
+  duration_ms: 0.100732
+  type: 'test'
+  ...
+# Subtest: gold base
+ok 3 - gold base
+  ---
+  duration_ms: 0.064878
+  type: 'test'
+  ...
+# Subtest: 1999
+ok 4 - 1999
+  ---
+  duration_ms: 0.057817
+  type: 'test'
+  ...
+# Subtest: 2000
+ok 5 - 2000
+  ---
+  duration_ms: 0.216917
+  type: 'test'
+  ...
+# Subtest: 2001
+ok 6 - 2001
+  ---
+  duration_ms: 0.093561
+  type: 'test'
+  ...
+# Subtest: sum 0.24
+ok 7 - sum 0.24
+  ---
+  duration_ms: 0.151448
+  type: 'test'
+  ...
+# Subtest: sum 0.25
+ok 8 - sum 0.25
+  ---
+  duration_ms: 0.060471
+  type: 'test'
+  ...
+# Subtest: sum 0.30
+ok 9 - sum 0.30
+  ---
+  duration_ms: 0.295316
+  type: 'test'
+  ...
+# Subtest: promo only
+ok 10 - promo only
+  ---
+  duration_ms: 0.607477
+  type: 'test'
+  ...
+# Subtest: negative promo
+ok 11 - negative promo
+  ---
+  duration_ms: 0.358781
+  type: 'test'
+  ...
+1..11
+# tests 11
+# suites 0
+# pass 11
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 151.073126
+

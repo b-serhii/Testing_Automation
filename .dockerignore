@@ -1,0 +1,7 @@
+node_modules
+.git
+.auth
+playwright-report
+blob-report
+test-results
+results

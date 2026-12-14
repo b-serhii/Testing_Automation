@@ -1,0 +1,93 @@
+TAP version 13
+# Subtest: basic base
+ok 1 - basic base
+  ---
+  duration_ms: 0.789551
+  type: 'test'
+  ...
+# Subtest: silver base
+ok 2 - silver base
+  ---
+  duration_ms: 0.099961
+  type: 'test'
+  ...
+# Subtest: gold base
+ok 3 - gold base
+  ---
+  duration_ms: 0.067612
+  type: 'test'
+  ...
+# Subtest: 1999
+ok 4 - 1999
+  ---
+  duration_ms: 0.056325
+  type: 'test'
+  ...
+# Subtest: 2000
+ok 5 - 2000
+  ---
+  duration_ms: 0.181113
+  type: 'test'
+  ...
+# Subtest: 2001
+ok 6 - 2001
+  ---
+  duration_ms: 0.054643
+  type: 'test'
+  ...
+# Subtest: sum 0.24
+ok 7 - sum 0.24
+  ---
+  duration_ms: 0.097487
+  type: 'test'
+  ...
+# Subtest: sum 0.25
+ok 8 - sum 0.25
+  ---
+  duration_ms: 0.049545
+  type: 'test'
+  ...
+# Subtest: sum 0.30
+not ok 9 - sum 0.30
+  ---
+  duration_ms: 0.585304
+  type: 'test'
+  location: '/mnt/data/lab10_work/qa-automation-lab10/scripts/native-check.mjs:15:59'
+  failureType: 'testCodeFailure'
+  error: 'actual 0.3, expected 0.25'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///mnt/data/lab10_work/qa-automation-lab10/scripts/native-check.mjs:18:48)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: promo only
+ok 10 - promo only
+  ---
+  duration_ms: 0.321575
+  type: 'test'
+  ...
+# Subtest: negative promo
+ok 11 - negative promo
+  ---
+  duration_ms: 0.347655
+  type: 'test'
+  ...
+1..11
+# tests 11
+# suites 0
+# pass 10
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 130.236129
+
