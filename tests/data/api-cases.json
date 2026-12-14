@@ -1,0 +1,81 @@
+[
+  {
+    "name": "valid quote",
+    "method": "POST",
+    "url": "/quote",
+    "body": {
+      "lines": [
+        {
+          "priceCents": 1000,
+          "quantity": 2
+        }
+      ]
+    },
+    "status": 200,
+    "expected": {
+      "subtotalCents": 2000,
+      "taxCents": 160,
+      "totalCents": 2160
+    }
+  },
+  {
+    "name": "empty quote",
+    "method": "POST",
+    "url": "/quote",
+    "body": {
+      "lines": []
+    },
+    "status": 200,
+    "expected": {
+      "subtotalCents": 0,
+      "taxCents": 0,
+      "totalCents": 0
+    }
+  },
+  {
+    "name": "invalid quantity",
+    "method": "POST",
+    "url": "/quote",
+    "body": {
+      "lines": [
+        {
+          "priceCents": 100,
+          "quantity": 0
+        }
+      ]
+    },
+    "status": 400,
+    "expected": {
+      "error": "INVALID_LINE"
+    }
+  },
+  {
+    "name": "missing lines",
+    "method": "POST",
+    "url": "/quote",
+    "body": {},
+    "status": 400,
+    "expected": {
+      "error": "INVALID_LINE"
+    }
+  },
+  {
+    "name": "malformed JSON",
+    "method": "POST",
+    "url": "/quote",
+    "raw": "{",
+    "status": 400,
+    "expected": {
+      "error": "INVALID_JSON"
+    }
+  },
+  {
+    "name": "wrong route",
+    "method": "GET",
+    "url": "/missing",
+    "status": 404,
+    "expected": {
+      "error": "NOT_FOUND"
+    }
+  }
+]

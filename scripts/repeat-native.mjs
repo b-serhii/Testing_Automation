@@ -1,0 +1,6 @@
+import { spawn } from 'node:child_process';
+import { mkdirSync, writeFileSync } from 'node:fs';
+const tasks=Array.from({length:5},(_,i)=>['C','quote-final','api'].map(mode=>({mode,repeat:i+1}))).flat();
+const outcomes=[];let next=0;
+async function worker(){while(next<tasks.length){const task=tasks[next++];const r=await new Promise((resolve,reject)=>{const p=spawn(process.execPath,['--experimental-strip-types','--disable-warning=ExperimentalWarning','--test','scripts/native-check.mjs'],{env:{...process.env,CASES:task.mode}});let out='';p.stdout.on('data',d=>out+=d);p.stderr.on('data',d=>out+=d);p.on('error',reject);p.on('close',code=>resolve({code,out}));});outcomes.push({...task,exit:r.code,tests:Number(r.out.match(/# tests (\d+)/)?.[1]??0),passed:Number(r.out.match(/# pass (\d+)/)?.[1]??0)});}}
+await Promise.all(Array.from({length:4},worker));mkdirSync('evidence',{recursive:true});writeFileSync('evidence/native-repeat.json',JSON.stringify(outcomes,null,2));console.log(`Native repeat: ${outcomes.reduce((n,x)=>n+x.passed,0)}/${outcomes.reduce((n,x)=>n+x.tests,0)} passed; 4 concurrent processes, 5 repetitions (not Playwright)`);if(outcomes.some(x=>x.exit||!x.tests))process.exitCode=1;

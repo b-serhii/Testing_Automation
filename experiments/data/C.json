@@ -1,0 +1,79 @@
+[
+  {
+    "name": "basic base",
+    "tier": "basic",
+    "subtotal": 100,
+    "promo": 0,
+    "expected": 0
+  },
+  {
+    "name": "silver base",
+    "tier": "silver",
+    "subtotal": 100,
+    "promo": 0,
+    "expected": 0.05
+  },
+  {
+    "name": "gold base",
+    "tier": "gold",
+    "subtotal": 100,
+    "promo": 0,
+    "expected": 0.1
+  },
+  {
+    "name": "1999",
+    "tier": "basic",
+    "subtotal": 1999,
+    "promo": 0,
+    "expected": 0
+  },
+  {
+    "name": "2000",
+    "tier": "basic",
+    "subtotal": 2000,
+    "promo": 0,
+    "expected": 0.05
+  },
+  {
+    "name": "2001",
+    "tier": "basic",
+    "subtotal": 2001,
+    "promo": 0,
+    "expected": 0.05
+  },
+  {
+    "name": "sum 0.24",
+    "tier": "gold",
+    "subtotal": 100,
+    "promo": 0.14,
+    "expected": 0.24
+  },
+  {
+    "name": "sum 0.25",
+    "tier": "gold",
+    "subtotal": 100,
+    "promo": 0.15,
+    "expected": 0.25
+  },
+  {
+    "name": "sum 0.30",
+    "tier": "gold",
+    "subtotal": 100,
+    "promo": 0.2,
+    "expected": 0.25
+  },
+  {
+    "name": "promo only",
+    "tier": "basic",
+    "subtotal": 100,
+    "promo": 0.02,
+    "expected": 0.02
+  },
+  {
+    "name": "negative promo",
+    "tier": "basic",
+    "subtotal": 100,
+    "promo": -0.01,
+    "expected": "INVALID_PROMO"
+  }
+]

@@ -1,0 +1,111 @@
+[
+  {
+    "name": "empty",
+    "lines": [],
+    "expected": {
+      "subtotalCents": 0,
+      "taxCents": 0,
+      "totalCents": 0
+    }
+  },
+  {
+    "name": "one",
+    "lines": [
+      {
+        "priceCents": 1000,
+        "quantity": 1
+      }
+    ],
+    "expected": {
+      "subtotalCents": 1000,
+      "taxCents": 80,
+      "totalCents": 1080
+    }
+  },
+  {
+    "name": "multiple quantity",
+    "lines": [
+      {
+        "priceCents": 125,
+        "quantity": 3
+      },
+      {
+        "priceCents": 200,
+        "quantity": 1
+      }
+    ],
+    "expected": {
+      "subtotalCents": 575,
+      "taxCents": 46,
+      "totalCents": 621
+    }
+  },
+  {
+    "name": "round down",
+    "lines": [
+      {
+        "priceCents": 6,
+        "quantity": 1
+      }
+    ],
+    "expected": {
+      "subtotalCents": 6,
+      "taxCents": 0,
+      "totalCents": 6
+    }
+  },
+  {
+    "name": "negative price",
+    "lines": [
+      {
+        "priceCents": -1,
+        "quantity": 1
+      }
+    ],
+    "expected": "INVALID_LINE"
+  },
+  {
+    "name": "zero quantity",
+    "lines": [
+      {
+        "priceCents": 100,
+        "quantity": 0
+      }
+    ],
+    "expected": "INVALID_LINE"
+  },
+  {
+    "name": "round up",
+    "lines": [
+      {
+        "priceCents": 7,
+        "quantity": 1
+      }
+    ],
+    "expected": {
+      "subtotalCents": 7,
+      "taxCents": 1,
+      "totalCents": 8
+    }
+  },
+  {
+    "name": "fractional quantity",
+    "lines": [
+      {
+        "priceCents": 100,
+        "quantity": 1.5
+      }
+    ],
+    "expected": "INVALID_LINE"
+  },
+  {
+    "name": "total limit",
+    "lines": [
+      {
+        "priceCents": 1000000001,
+        "quantity": 1
+      }
+    ],
+    "expected": "INVALID_TOTAL"
+  }
+]

@@ -1,0 +1,58 @@
+[
+  {
+    "name": "basic base",
+    "tier": "basic",
+    "subtotal": 100,
+    "promo": 0,
+    "expected": 0
+  },
+  {
+    "name": "silver base",
+    "tier": "silver",
+    "subtotal": 100,
+    "promo": 0,
+    "expected": 0.05
+  },
+  {
+    "name": "gold base",
+    "tier": "gold",
+    "subtotal": 100,
+    "promo": 0,
+    "expected": 0.1
+  },
+  {
+    "name": "inclusive threshold",
+    "tier": "silver",
+    "subtotal": 2000,
+    "promo": 0,
+    "expected": 0.1
+  },
+  {
+    "name": "below threshold",
+    "tier": "silver",
+    "subtotal": 1999,
+    "promo": 0,
+    "expected": 0.05
+  },
+  {
+    "name": "promo added",
+    "tier": "basic",
+    "subtotal": 100,
+    "promo": 0.06,
+    "expected": 0.06
+  },
+  {
+    "name": "cap",
+    "tier": "gold",
+    "subtotal": 2500,
+    "promo": 0.2,
+    "expected": 0.25
+  },
+  {
+    "name": "negative promo",
+    "tier": "basic",
+    "subtotal": 100,
+    "promo": -0.01,
+    "expected": "INVALID_PROMO"
+  }
+]
